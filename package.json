@@ -1,0 +1,15 @@
+{
+  "name": "autoblog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AutoBlog frontend workspace. The backend API lives in its own folder (D:\\AutoBlog-backend).",
+  "scripts": {
+    "start": "node init && npm --prefix frontend run dev",
+    "dev": "node init && npm --prefix frontend run dev",
+    "build": "node init && npm --prefix frontend run build",
+    "typecheck": "npm --prefix frontend run typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

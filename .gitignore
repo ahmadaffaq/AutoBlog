@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+package-lock.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files (secrets) — never commit
+!.env.example
+
+# Build output
+dist/
+build/
+.out/
+
+# Uploaded files (local dev fallback; production uses Supabase Storage)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# IDE & OS
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs & misc
+logs/
+*.log
+coverage/
+.cache/
+.tmp/
+.vercel/
+.netlify/
+config.bat
+
+# Local tool config
+.claude/
+.agents/

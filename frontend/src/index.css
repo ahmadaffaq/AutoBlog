@@ -1,0 +1,214 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens (RGB triplets) ─────────────────────────── */
+@layer base {
+  :root {
+    --background: 250 249 246;      /* paper */
+    --surface: 255 255 255;
+    --card: 255 255 255;
+    --foreground: 28 26 23;         /* ink */
+    --border: 231 227 218;
+    --input: 212 206 194;
+    --ring: 15 155 139;
+    --secondary: 243 241 236;
+    --secondary-foreground: 46 43 38;
+    --muted: 243 241 236;
+    --muted-foreground: 123 116 104;
+    --accent: 239 252 249;
+    --accent-foreground: 13 100 92;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 18 17 16;
+    --surface: 28 26 23;
+    --card: 28 26 23;
+    --foreground: 243 241 236;
+    --border: 47 43 38;
+    --input: 70 65 58;
+    --ring: 39 184 165;
+    --secondary: 37 34 30;
+    --secondary-foreground: 231 227 218;
+    --muted: 37 34 30;
+    --muted-foreground: 168 160 146;
+    --accent: 3 40 37;
+    --accent-foreground: 147 232 215;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1 {
+    @apply font-display tracking-tight;
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+  }
+
+  input[type="range"],
+  input[type="checkbox"],
+  input[type="radio"],
+  progress {
+    accent-color: #0f9b8b;
+  }
+
+  ::selection {
+    background: rgb(15 155 139 / 0.2);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Thin, quiet scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--input)) transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ─── Reusable building blocks ─────────────────────────────── */
+@layer components {
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-lagoon-700 dark:text-lagoon-300;
+  }
+  .page-title {
+    @apply font-display text-[28px] font-semibold leading-tight tracking-tight text-ink-900 dark:text-ink-50;
+  }
+  .surface {
+    @apply rounded-2xl border border-border bg-card shadow-soft;
+  }
+  .paper-grain {
+    background-image: radial-gradient(rgb(28 26 23 / 0.045) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+}
+
+@keyframes shrink {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+/* ─── Editor (TipTap) ──────────────────────────────────────── */
+.ProseMirror {
+  outline: none;
+  min-height: 400px;
+  line-height: 1.75;
+  font-size: 1.0625rem;
+}
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3 {
+  font-family: "Fraunces Variable", Georgia, serif;
+  letter-spacing: -0.01em;
+}
+.ProseMirror h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 1.75rem 0 0.5rem;
+}
+.ProseMirror h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.4rem;
+}
+.ProseMirror p { margin: 0.8rem 0; }
+.ProseMirror ul, .ProseMirror ol { padding-left: 1.5rem; }
+.ProseMirror ul { list-style: disc; }
+.ProseMirror ol { list-style: decimal; }
+.ProseMirror blockquote {
+  border-left: 3px solid #0f9b8b;
+  padding-left: 1rem;
+  color: #7b7468;
+  font-style: italic;
+}
+.ProseMirror code {
+  background: #f3f1ec;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+.ProseMirror hr {
+  border: none;
+  border-top: 1px solid #e7e3da;
+  margin: 1.5rem 0;
+}
+.ProseMirror a { color: #0a7d72; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ─── Dark mode compatibility layer ────────────────────────────
+   Many pages use literal light-mode utilities (bg-white, text-gray-900…).
+   These overrides keep them readable in dark mode. */
+.dark body {
+  background-color: #121110;
+  color: #f3f1ec;
+}
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+  color: #faf9f6;
+}
+.dark .bg-white { background-color: #1c1a17 !important; }
+.dark .bg-gray-50 { background-color: #121110 !important; }
+.dark .bg-gray-100 { background-color: #25221e !important; }
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300 { border-color: #2f2b26 !important; }
+.dark .divide-gray-100 > * + *,
+.dark .divide-gray-200 > * + * { border-color: #2f2b26 !important; }
+.dark .text-gray-900 { color: #faf9f6 !important; }
+.dark .text-gray-800 { color: #f3f1ec !important; }
+.dark .text-gray-700 { color: #e7e3da !important; }
+.dark .text-gray-600 { color: #d4cec2 !important; }
+.dark .text-gray-500 { color: #a8a092 !important; }
+.dark .text-gray-400 { color: #7b7468 !important; }
+.dark table { background-color: #1c1a17 !important; }
+.dark thead { background-color: #25221e !important; }
+.dark th { color: #a8a092 !important; }
+.dark tr:hover { background-color: rgb(47 43 38 / 0.4); }
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #25221e !important;
+  color: #faf9f6 !important;
+  border-color: #46413a !important;
+}
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #27b8a5 !important;
+  box-shadow: 0 0 0 3px rgb(39 184 165 / 0.2) !important;
+}
+.dark input::placeholder,
+.dark textarea::placeholder { color: #7b7468 !important; }
+.dark .hover\:bg-gray-50:hover,
+.dark .hover\:bg-gray-100:hover { background-color: #25221e !important; }
+.dark .ProseMirror code { background: #25221e; }
+
+.ease-spring {
+  transition-timing-function: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+}
